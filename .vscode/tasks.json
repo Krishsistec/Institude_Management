@@ -1,0 +1,336 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run EduDesk PHP server",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-S",
+				"127.0.0.1:8000",
+				"-t",
+				"C:\\Users\\krish\\Downloads\\Minor Project\\institute-management"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run EduDesk PHP server (XAMPP)",
+			"type": "shell",
+			"command": "C:\\xampp\\php\\php.exe",
+			"args": [
+				"-S",
+				"127.0.0.1:8000",
+				"-t",
+				"C:\\Users\\krish\\Downloads\\Minor Project\\institute-management"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Find PHP and start server",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$php = Get-ChildItem -Path C:\\,D:\\ -Filter php.exe -File -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'php(\\\\|$)' } | Select-Object -First 1 -ExpandProperty FullName; if (-not $php) { throw 'PHP executable not found' }; Write-Host \"Starting PHP: $php\"; & $php -S 127.0.0.1:8000 -t 'C:\\Users\\krish\\Downloads\\Minor Project\\institute-management'"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Find and run PHP server v2",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$php = Get-ChildItem C:\\ -Filter php.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName; if (-not $php) { throw 'PHP executable not found' }; Write-Host ('Starting PHP: ' + $php); & $php -S 127.0.0.1:8000 -t 'C:\\Users\\krish\\Downloads\\Minor Project\\institute-management'"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Locate PHP executable",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\where.exe",
+			"args": [
+				"php"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Search PHP installation",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-ChildItem C:\\xampp,C:\\laragon,C:\\php,C:\\tools -Filter php.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Search full PHP installation",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-ChildItem C:\\ -Filter php.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20 -ExpandProperty FullName"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check winget",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\where.exe",
+			"args": [
+				"winget"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check Chocolatey",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\where.exe",
+			"args": [
+				"choco"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Search MySQL Server",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-ChildItem C:\\ -Filter mysqld.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 20 -ExpandProperty FullName"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check Docker",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\where.exe",
+			"args": [
+				"docker"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Install portable PHP runtime",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$url='https://downloads.php.net/~windows/releases/archives/php-8.4.16-nts-Win32-vs17-x64.zip'; $zip='C:\\php.zip'; $dest='C:\\php'; Invoke-WebRequest -Uri $url -OutFile $zip; Expand-Archive -Path $zip -DestinationPath $dest -Force; Copy-Item C:\\php\\php.ini-development C:\\php\\php.ini; (Get-Content C:\\php\\php.ini) -replace ';extension=mysqli','extension=mysqli' -replace ';extension=pdo_mysql','extension=pdo_mysql' | Set-Content C:\\php\\php.ini; & C:\\php\\php.exe -v"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Download portable PHP",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Invoke-WebRequest -Uri 'https://downloads.php.net/~windows/releases/archives/php-8.4.16-nts-Win32-vs17-x64.zip' -OutFile 'C:\\php.zip'; Expand-Archive -Path 'C:\\php.zip' -DestinationPath 'C:\\php' -Force; Copy-Item 'C:\\php\\php.ini-development' 'C:\\php\\php.ini'; & 'C:\\php\\php.exe' -v"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Download portable PHP v2",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Invoke-WebRequest -Uri 'https://downloads.php.net/~windows/releases/archives/php-8.4.16-nts-Win32-vs17-x64.zip' -OutFile 'C:\\Users\\krish\\php.zip'; Expand-Archive -Path 'C:\\Users\\krish\\php.zip' -DestinationPath 'C:\\Users\\krish\\php' -Force; Copy-Item 'C:\\Users\\krish\\php\\php.ini-development' 'C:\\Users\\krish\\php\\php.ini'; & 'C:\\Users\\krish\\php\\php.exe' -v"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Configure PHP MySQL and start server",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$p='C:\\Users\\krish\\php\\php.ini'; $s=[IO.File]::ReadAllText($p).Replace(';extension=mysqli','extension=mysqli').Replace(';extension=pdo_mysql','extension=pdo_mysql'); [IO.File]::WriteAllText($p,$s); & 'C:\\Users\\krish\\php\\php.exe' -m"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Configure PHP MySQL modules",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$p=\"C:\\Users\\krish\\php\\php.ini\"; $s=[IO.File]::ReadAllText($p).Replace(\";extension=mysqli\",\"extension=mysqli\").Replace(\";extension=pdo_mysql\",\"extension=pdo_mysql\"); [IO.File]::WriteAllText($p,$s); & \"C:\\Users\\krish\\php\\php.exe\" -m"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start MySQL and PHP server",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"net start MySQL80 & C:\\Users\\krish\\php\\php.exe -c C:\\Users\\krish\\php\\php.ini -S 127.0.0.1:8000 -t C:\\Users\\krish\\Downloads\\Minor\\ Project\\institute-management"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start MySQL service",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\net.exe",
+			"args": [
+				"start",
+				"MySQL80"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Verify PHP MySQL modules",
+			"type": "shell",
+			"command": "C:\\Users\\krish\\php\\php.exe",
+			"args": [
+				"-c",
+				"C:\\Users\\krish\\php\\php.ini",
+				"-m"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start EduDesk PHP server final",
+			"type": "shell",
+			"command": "C:\\Users\\krish\\php\\php.exe",
+			"args": [
+				"-c",
+				"C:\\Users\\krish\\php\\php.ini",
+				"-S",
+				"127.0.0.1:8000",
+				"-t",
+				"C:\\Users\\krish\\Downloads\\Minor Project\\institute-management"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start EduDesk server from workspace",
+			"type": "shell",
+			"command": "C:\\Users\\krish\\php\\php.exe",
+			"args": [
+				"-c",
+				"C:\\Users\\krish\\php\\php.ini",
+				"-S",
+				"127.0.0.1:8001"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Test local MySQL credentials",
+			"type": "shell",
+			"command": "C:\\Users\\krish\\php\\php.exe",
+			"args": [
+				"-r",
+				"foreach ([\"\", \"root\", \"password\", \"mysql\", \"admin\"] as $p) { try { new PDO(\"mysql:host=127.0.0.1;port=3306\", \"root\", $p); echo \"SUCCESS:\" . $p . PHP_EOL; break; } catch (PDOException $e) {} }"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Test root password",
+			"type": "shell",
+			"command": "C:\\Users\\krish\\php\\php.exe",
+			"args": [
+				"-r",
+				"try { new PDO('mysql:host=127.0.0.1;port=3306','root','root'); echo 'SUCCESS'; } catch (PDOException $e) { echo $e->getMessage(); }"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Test MySQL root root",
+			"type": "shell",
+			"command": "C:\\Users\\krish\\php\\php.exe",
+			"args": [
+				"-r",
+				"try { $x=new PDO(\"mysql:host=127.0.0.1;port=3306\", \"root\", \"root\"); echo \"SUCCESS\"; } catch (Throwable $e) { echo $e->getMessage(); }"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Test MySQL root root no vars",
+			"type": "shell",
+			"command": "C:\\Users\\krish\\php\\php.exe",
+			"args": [
+				"-r",
+				"new PDO(\"mysql:host=127.0.0.1;port=3306\", \"root\", \"root\"); echo \"SUCCESS\";"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Test MySQL credentials via script",
+			"type": "shell",
+			"command": "C:\\Users\\krish\\php\\php.exe",
+			"args": [
+				"-c",
+				"C:\\Users\\krish\\php\\php.ini",
+				"C:\\Users\\krish\\.copilot\\session-state\\4a037f3b-f5b0-4884-bcc3-5e9233b827ae\\files\\test_mysql.php"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
